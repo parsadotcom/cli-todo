@@ -1,4 +1,5 @@
 .venv
 *.egg-info
 .env*
-**/__pycache__.py/**
+**/__pycache__/**
+db

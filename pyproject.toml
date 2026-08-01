@@ -1,0 +1,6 @@
+[project]
+name = "cli-todo"
+verison = "v1.0.0"
+
+[project.scripts]
+todo=""

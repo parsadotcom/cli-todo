@@ -1,6 +1,6 @@
 [project]
-name = "cli-todo"
-verison = "v1.0.0"
+name = "cli_todo"
+version = "1.0.0"
 
 [project.scripts]
-todo=""
+todo="cli_todo.todo:todo"

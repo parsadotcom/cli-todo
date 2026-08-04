@@ -67,7 +67,28 @@ def write_todo(todo: dict[str,any]) -> bool:
 def amount() -> int:
   with open(amount_path, "r") as f:
     return json.load(f)[0]["amount"]
+
+def change_amount(offset: int):
+  amount: int
+  
+  with open(amount_path, "r") as f:
+    amount = json.load(f)[0]["amount"]
+  
+  with open(amount_path, "w") as f:
+    json.dump([
+      {
+        "amount": amount + offset
+      }
+    ],f, indent=2)  
     
+def increase_amount():
+  change_amount(1)
+  
+def decrease_amount():
+  if amount() > 0: change_amount(-1)
+
+# increase_amount()
+decrease_amount()
 print(amount())
 def todo_add(name, description):
   # global todos

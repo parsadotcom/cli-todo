@@ -2,12 +2,11 @@ import json
 from pathlib import Path
 from sys import argv
 
-## Task: name, description, id, complete
+## todo: name, description, id, complete
 
-tasks: list = []
-amount: int = 0
+todos: list = []
 todos_path: Path = Path("./db/todos.json")
-
+amount_path: Path = Path("./db/amount.json")
 
 def todo():
   
@@ -38,34 +37,51 @@ def todo():
   # pass
       
 def complete(name):
-  with open(todos_path, 'w+') as todos_file:
-    todos_reader = csv.reader(todos_file)
-    todos_writer = csv.writer(todos_file)
+  pass
+  # with open(todos_path, 'w+') as todos_file:
+    # todos_reader = csv.reader(todos_file)
+    # todos_writer = csv.writer(todos_file)
     
-    for todo in todos_reader:
-      if todo[0] == name:
-        # print(todo)
-        todos_writer.writerow([todo[0], todo[1], ~bool(todo[2])])
+    # for todo in todos_reader:
+    #   if todo[0] == name:
+    #     # print(todo)
+    #     todos_writer.writerow([todo[0], todo[1], ~bool(todo[2])])
         
 # complete("Coffee")
-        
+
+def write_todo(todo: dict[str,any]) -> bool:
+  all_todos: list = []
+  with open(todos_path, "r") as f:
+    todos: dict[str,any] = json.load(f)
+    todos.append(todo)
+    all_todos = todos
+    
+  with open(todos_path, "w") as f:
+    json.dump(all_todos, f, indent=2, ensure_ascii=True)
+
+# write_todo({
+#   "name": "Coffee",
+#   "des": "Drink a cup of coffee"
+# })
+
+def amount() -> int:
+  with open(amount_path, "r") as f:
+    return json.load(f)[0]["amount"]
+    
+print(amount())
 def todo_add(name, description):
-  # global tasks
-  global amount
+  # global todos
   
-  amount += 1
-  task: dict[str, any]= {
+  todo: dict[str, any]= {
+    "id": amount,
     "name": name,
     "description": description,
     "complete": False,
-    # "id": amount + 1
   }
   
-  with open(todos_path, "a") as todos:
-    todos.write(f"{task["name"]},{task["description"]},{task["complete"]}\n")
-    
-  # tasks.append(task)
-  print(f"Task {task["name"]} is successfully added")
+  write_todo(todo)
+
+  print(f"todo {todo["name"]} is successfully added")
 
 def todo_done():
   pass
@@ -74,7 +90,7 @@ def todo_rm():
   pass
 
 def todo_view(name: str):   
-  with open(todos_path, "r") as tasks:
-    for task in tasks:
-      if task["name"] == name: return task 
+  with open(todos_path, "r") as todos:
+    for todo in todos:
+      if todo["name"] == name: return todo 
 

@@ -22,7 +22,6 @@ def todo():
       }
       options = ["--name", "--description"]
       
-      
       for option in options:
         head += 1
         if arguments[head] == option: options_data[option] = arguments[head + 1]; head += 1
@@ -38,16 +37,6 @@ def todo():
       
 def complete(name):
   pass
-  # with open(todos_path, 'w+') as todos_file:
-    # todos_reader = csv.reader(todos_file)
-    # todos_writer = csv.writer(todos_file)
-    
-    # for todo in todos_reader:
-    #   if todo[0] == name:
-    #     # print(todo)
-    #     todos_writer.writerow([todo[0], todo[1], ~bool(todo[2])])
-        
-# complete("Coffee")
 
 def write_todo(todo: dict[str,any]) -> bool:
   all_todos: list = []
@@ -94,7 +83,7 @@ def todo_add(name, description):
   # global todos
   
   todo: dict[str, any]= {
-    "id": amount,
+    # "id": amount,
     "name": name,
     "description": description,
     "complete": False,
@@ -111,7 +100,5 @@ def todo_rm():
   pass
 
 def todo_view(name: str):   
-  with open(todos_path, "r") as todos:
-    for todo in todos:
-      if todo["name"] == name: return todo 
+  pass
 

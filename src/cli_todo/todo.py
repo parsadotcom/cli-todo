@@ -77,13 +77,13 @@ def decrease_amount():
   if amount() > 0: change_amount(-1)
 
 # increase_amount()
-decrease_amount()
-print(amount())
+# decrease_amount()
+# print(amount())
 def todo_add(name, description):
   # global todos
-  
+  increase_amount()
   todo: dict[str, any]= {
-    # "id": amount,
+    "id": amount(),
     "name": name,
     "description": description,
     "complete": False,

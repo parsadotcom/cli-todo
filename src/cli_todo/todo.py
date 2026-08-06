@@ -2,8 +2,6 @@ import json
 from pathlib import Path
 from sys import argv
 
-## todo: name, description, id, complete
-
 todos: list = []
 todos_path: Path = Path("./db/todos.json")
 amount_path: Path = Path("./db/amount.json")

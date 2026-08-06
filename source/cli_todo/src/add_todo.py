@@ -16,7 +16,6 @@ def write_todo(todo: dict[str,any]) -> bool:
     
 
 def todo_add(name, description):
-  # global todos
   increase_amount()
   todo: dict[str, any]= {
     "id": amount(),

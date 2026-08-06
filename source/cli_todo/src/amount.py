@@ -25,3 +25,14 @@ def increase_amount():
   
 def decrease_amount():
   if amount() > 0: change_amount(-1)
+
+def reset_amount() -> None:
+  set_amount(0)
+
+def set_amount(new_amount: int) -> None:
+  with open(amount_path, "w") as f:
+    json.dump([
+      {
+        "amount": 0
+      }
+    ], f, indent=2)

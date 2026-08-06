@@ -1,7 +1,7 @@
 from sys import argv
 
-from src.add_todo import todo_add
-from src.reset import reset
+from .utils.add_todo import todo_add
+from .utils.reset import reset
 
 
 def todo():

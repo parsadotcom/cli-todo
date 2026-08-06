@@ -1,7 +1,7 @@
 import json
 
-from amount import amount, increase_amount
-from config.pathes import todos_path
+from .amount import amount, increase_amount
+from .config.pathes import todos_path
 
 
 def write_todo(todo: dict[str,any]) -> bool:

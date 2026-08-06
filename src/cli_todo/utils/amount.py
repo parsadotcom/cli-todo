@@ -1,6 +1,6 @@
 import json
 
-from config.pathes import amount_path
+from .config.pathes import amount_path
 
 
 def amount() -> int:

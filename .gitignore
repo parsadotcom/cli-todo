@@ -6,3 +6,4 @@ db
 **notes.*
 /notes
 *.sh
+**__pycache__

@@ -1,7 +1,7 @@
 import json
 
-from amount import reset_amount
-from config.pathes import todos_path
+from .amount import reset_amount
+from .config.pathes import todos_path
 
 
 def clear_todos() -> None:

@@ -3,4 +3,4 @@ name = "cli_todo"
 version = "1.0.0"
 
 [project.scripts]
-todo="cli_todo.todo:todo"
+todo = "cli_todo.todo:todo"

@@ -1,9 +1,13 @@
+"""The main module"""
+
 from sys import argv
 
 from .utils.add_todo import todo_add
+from .utils.complete import complete
 from .utils.reset import reset
 
 
+# XXX: check 39
 def todo():
 
     arguments: list[str] = argv[1:]
@@ -24,19 +28,22 @@ def todo():
             todo_add(options_data["--name"], options_data["--description"])
 
         case "view":
+            # FIX: argumetns ain't meant to be here
             arguments: list[str] = argv[1:]
             return todo_view(arguments[0])
 
         case "reset":
             reset()
 
+        case "complete":
+            # FIX: argumetns ain't meant to be here
+            arguments: list[str] = argv[1:0]
+            print(arguments)
+            complete(arguments[0])
+
 
 # def option_parser(options: list[str], ):
 # pass
-
-
-def complete(name):
-    pass
 
 
 def todo_done():

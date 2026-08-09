@@ -5,45 +5,47 @@ from .utils.reset import reset
 
 
 def todo():
-  
-  arguments: list[str] = argv[1:]
-  print(arguments)
-  head: int = 0 
-  
-  match arguments[head]:
-    case "add":
-      options_data: dict[str,any] = {
-        "--name": None,
-        "--description": None
-      }
-      options = ["--name", "--description"]
-      
-      for option in options:
-        head += 1
-        if arguments[head] == option: options_data[option] = arguments[head + 1]; head += 1
-         
-      todo_add(options_data["--name"], options_data["--description"])
-      
-    case "view":
-      arguments: list[str] = argv[1:]
-      return todo_view(arguments[0])
-    
-    case "reset":
-      reset()
-      
+
+    arguments: list[str] = argv[1:]
+    print(arguments)
+    head: int = 0
+
+    match arguments[head]:
+        case "add":
+            options_data: dict[str, any] = {"--name": None, "--description": None}
+            options = ["--name", "--description"]
+
+            for option in options:
+                head += 1
+                if arguments[head] == option:
+                    options_data[option] = arguments[head + 1]
+                    head += 1
+
+            todo_add(options_data["--name"], options_data["--description"])
+
+        case "view":
+            arguments: list[str] = argv[1:]
+            return todo_view(arguments[0])
+
+        case "reset":
+            reset()
+
 
 # def option_parser(options: list[str], ):
-  # pass
+# pass
+
 
 def complete(name):
-  pass
+    pass
+
 
 def todo_done():
-  pass
+    pass
+
 
 def todo_rm():
-  pass
+    pass
 
-def todo_view(name: str):   
-  pass
 
+def todo_view(name: str):
+    pass

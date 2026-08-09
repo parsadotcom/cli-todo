@@ -4,3 +4,6 @@ version = "1.0.0"
 
 [project.scripts]
 todo = "cli_todo.todo:todo"
+
+[tool.ruff.format]
+indent-style = "space"

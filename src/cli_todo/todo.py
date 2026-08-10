@@ -5,13 +5,12 @@ from sys import argv
 from .utils.add_todo import todo_add
 from .utils.complete import complete
 from .utils.reset import reset
+from .utils.todo_view import todo_view
 
 
-# XXX: check 39
+# TODO: add rm feature
 def todo():
-
     arguments: list[str] = argv[1:]
-    print(arguments)
     head: int = 0
 
     match arguments[head]:
@@ -28,31 +27,14 @@ def todo():
             todo_add(options_data["--name"], options_data["--description"])
 
         case "view":
-            # FIX: argumetns ain't meant to be here
-            arguments: list[str] = argv[1:]
-            return todo_view(arguments[0])
+            print(todo_view(arguments[1]))
 
         case "reset":
-            reset()
+            print(reset())
 
         case "complete":
-            # FIX: argumetns ain't meant to be here
-            arguments: list[str] = argv[1:0]
-            print(arguments)
-            complete(arguments[0])
-
-
-# def option_parser(options: list[str], ):
-# pass
-
-
-def todo_done():
-    pass
+            print(complete(arguments[1]))
 
 
 def todo_rm():
-    pass
-
-
-def todo_view(name: str):
     pass

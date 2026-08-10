@@ -7,11 +7,12 @@ from typing import Any
     Args: This is the value we want to evaluate
 
 """
+
+
 def is_int(value: Any) -> bool:
-  try:
-    int(value)
-    return True
-  except Exception:  # noqa: BLE001
-    str(value)
-    return False
-  
+    try:
+        int(value)
+        return True
+    except Exception:  # noqa: BLE001
+        str(value)
+        return False

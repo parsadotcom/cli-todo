@@ -5,6 +5,7 @@ from sys import argv
 from .utils.add_todo import todo_add
 from .utils.complete import complete
 from .utils.reset import reset
+from .utils.todo_rm import todo_rm
 from .utils.todo_view import todo_view
 
 
@@ -35,6 +36,5 @@ def todo():
         case "complete":
             print(complete(arguments[1]))
 
-
-def todo_rm():
-    pass
+        case "rm":
+            print(todo_rm(arguments[1]))

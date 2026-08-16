@@ -9,7 +9,8 @@ from .utils.todo_rm import todo_rm
 from .utils.todo_view import todo_view
 
 
-# TODO: add rm feature
+# TODO: check if todo_rm works fine with the database
+# It should decrease amount if it deletes something 
 def todo():
     arguments: list[str] = argv[1:]
     head: int = 0

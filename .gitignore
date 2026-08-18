@@ -8,3 +8,4 @@ db
 *.sh
 **__pycache__
 .ruff_cache
+local/

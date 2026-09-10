@@ -1,4 +1,4 @@
-# A Simple CLI todo list
+# A Simple CLI issue tracker
 
 ## Overview
 

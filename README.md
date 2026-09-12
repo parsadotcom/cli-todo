@@ -2,7 +2,7 @@
 
 ## Overview
 
-This todo list provides the capability to create and manage tasks using the command-line.
+This issue tracker provides the capability to create and manage tasks using the command-line.
 
 ## Goal
 
